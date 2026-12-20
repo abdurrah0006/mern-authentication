@@ -1,137 +1,72 @@
-# 🔐 MERN Authentication System
+# MERN Authentication
 
-A simple full-stack authentication system built with the MERN stack where users can register, log in, and access a personalized homepage after authentication.
+A small MERN application demonstrating registration, login, protected navigation and sign-out.
 
----
+[Live site](https://abdurrah0006.github.io/mern-authentication/) · [Render API health](https://mern-authentication-api-6smv.onrender.com/api/health) · [Case study](https://abdurrah0006.github.io/#/projects/mern-authentication)
 
-## ✨ Features
-### 👤 Authentication
-- User Registration
-- User Login
-- Logout functionality
-- JWT-based authentication
-- Protected routes
+![MERN Authentication preview](screenshots/cover.webp)
 
-### 🏠 Home Page
-- Landing page with title & footer
-- Login and Register buttons
-- Redirect after authentication
-- Personalized welcome message with signed-in username
+## What it does
 
-### 🎨 UI Features
-- Clean responsive design
-- React Router navigation
-- Form validation
-- Authentication state handling
+The sign-in and registration forms use one authentication API. A successful login gives the client access to a personalised home view.
 
----
+- Registration
+- Login
+- Protected home view
+- Logout
 
-## 🛠️ Tech Stack
-### Frontend
-- React.js
-- React Router DOM
-- CSS
+## Technology
 
-### Backend
-- Node.js
-- Express.js
+`React` · `Express` · `Node.js` · `MongoDB` · `JWT` · `bcrypt`
 
-### Database
-- MongoDB
+The server verifies credentials and signs a time-limited token. The frontend uses a project-specific storage key and clears its session on logout.
 
-### Authentication
-- JWT (JSON Web Token)
-- bcrypt.js
+## Run locally
 
-### Deployment
-- Frontend: Netlify / Vercel
-- Backend: Render
+Use Node.js 24 and npm. From the repository root, run
 
----
-
-## 📂 Project Structure
-```bash
-
-mern-auth-app/
-│
-├── backend/
-│ ├── middleware/
-│ ├── models/
-│ ├── routes/
-│ └── server.js
-│
-├── frontend/
-│ ├── src/
-│ │ ├── components/
-│ │ ├── styles/
-│ │ ├── App.jsx
-│ └ └── main.jsx
-│
-└── README.md
-
+```sh
+cd "authentication-frontend"
+npm ci --legacy-peer-deps
+npm run dev
 ```
 
----
+Open the address printed by Vite. Run `npm run build` to produce a production build.
 
-## 🧪 How to Run Locally
+## API setup
 
-### 🔧 Backend
-- cd backend
-- npm install
-- npm run dev
+In a separate terminal, install the server with Node.js 24 and create a local configuration file.
 
-### 🌐 Frontend
-- cd frontend
-- npm install
-- npm run dev
+```sh
+cd "authentication-backend"
+npm ci --legacy-peer-deps
+cp .env.example .env
+# Configure the values before starting the API
+npm start
+```
 
----
+Set MONGO_URI to a development database. Use a unique JWT_SECRET and set CLIENT_URL to your frontend origin. The local frontend expects the API on port 5000.
 
-## 🔄 Application Flow
-- User lands on the homepage
-- User clicks Login or Register
-- User authenticates successfully
-- JWT token is generated and stored
-- User is redirected to the main page
-- Homepage title changes to the signed-in username
-- User can logout anytime
+## Hosting
 
----
+GitHub Actions builds the frontend with the public `API_ORIGIN` repository variable set to [https://mern-authentication-api-6smv.onrender.com](https://mern-authentication-api-6smv.onrender.com/api/health). Render serves the API from `authentication-backend`. The allowed Pages origin is `https://abdurrah0006.github.io`. Server credentials belong in Render environment settings.
 
-## 📸 Screenshots
+Render’s free service sleeps after 15 minutes without traffic. Allow about a minute for the first request. The frontend shows a connection message with a retry option.
 
-### 🏠 Home Initial Page
-![HomeBefore](./image/HomeBefore.png)
+The hosted portfolio demo uses a temporary MongoDB instance. Use fictional data only. Records and local uploads can disappear when the service sleeps, restarts or redeploys. For persistent records configure MONGO_URI and a unique JWT_SECRET, use npm start and provide external storage for uploads. The render.yaml blueprint describes this persistent-database option.
 
-### 🃏 Register Page
-![Register](./image/Register.png)
+## Implementation notes
 
-### 🃏 Login Page
-![Login](./image/Login.png)
+Multiple demos share the same GitHub Pages origin. A generic token name could accidentally carry one demo’s session into another.
 
-### 🛒 Home After Page
-![HomeAfter](./image/HomeAfter.png)
+I learned to isolate each app’s browser storage and enforce access checks on the server.
 
----
+## More screenshots
 
-## 🔮 Future Improvements
-- Password reset functionality
-- Email verification
-- Light mode
-- Google authentication
-- Protected dashboard
+![MERN Authentication view 2](screenshots/view-1.webp)
 
-## 🧠 What I Learned
-- MERN stack fundamentals
-- JWT authentication flow
-- React state management
-- Protected routes in React
-- Backend API integration
-- MongoDB database operations
+![MERN Authentication view 3](screenshots/view-2.webp)
 
-## 📬 Contact
-If you like this project or want to collaborate:
-GitHub: https://github.com/abdurrah2511
+## Deployment
 
-## ⭐ Give a Star
-If you found this project helpful, consider giving it a ⭐
+The Pages workflow publishes from `main`. [View the workflow](.github/workflows/pages.yml).
