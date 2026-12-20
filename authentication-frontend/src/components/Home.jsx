@@ -6,7 +6,7 @@ function Home({ user, setUser }) {
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.clear();
+    Object.keys(localStorage).filter(key => key.startsWith("mern-authentication.")).forEach(key => localStorage.removeItem(key));
     setUser(null);
     alert("You have been Logged out");
   };

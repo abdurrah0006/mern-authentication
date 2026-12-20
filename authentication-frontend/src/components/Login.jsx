@@ -14,7 +14,7 @@ function Login({ setUser }) {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch(window.demoOrigin + "/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -29,8 +29,8 @@ function Login({ setUser }) {
         return;
       }
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("username", data.name);
+      localStorage.setItem("mern-authentication.token", data.token);
+      localStorage.setItem("mern-authentication.username", data.name);
 
       setUser({ username: data.name });
 

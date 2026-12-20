@@ -39,7 +39,7 @@ router.post("/login", async (req, res) => {
 
   if (!isMatch) return res.status(400).json({ message: "Wrong password" });
 
-  const token = jwt.sign({ id: user._id }, "secretkey");
+  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "1h" });
 
   res.json({
   token,
